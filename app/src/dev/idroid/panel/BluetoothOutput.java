@@ -38,7 +38,7 @@ final class BluetoothOutput implements BluetoothSink.Output, Runnable {
     private final int generation;
     private final BluetoothCarPlay.Session car;
     private volatile boolean stopped;
-    private volatile boolean focused = true;
+    private volatile boolean blurred; // the panel has lost its focus since this link opened
     private AudioTrack track;
 
     BluetoothOutput(Context context, BluetoothDevice device, LocalSocket socket, BluetoothCarPlay.Session car) {
@@ -93,14 +93,15 @@ final class BluetoothOutput implements BluetoothSink.Output, Runnable {
 
     // Android's own Wi-Fi prompt takes the panel's focus. A car can turn off
     // its access point as soon as this link closes, so keep the link for as
-    // long as the approved request lasts. A speaker still closes with the focus.
+    // long as the approved request lasts, and no longer than that even if the
+    // focus is back first. A speaker still closes with the focus.
     private boolean allowed() {
-        return focused || (car != null && car.joining());
+        return !blurred || (car != null && car.joining());
     }
 
     /** Main thread. False if the link has to close with the focus. */
     boolean focus(boolean foreground) {
-        focused = foreground;
+        if (!foreground) blurred = true;
         return allowed();
     }
 

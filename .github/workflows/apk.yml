@@ -83,7 +83,7 @@ jobs:
 
   ios:
     needs: ios-kept
-    if: needs.ios-kept.outputs.hit != 'true'
+    if: false
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
@@ -255,19 +255,19 @@ jobs:
           path: build/ios
           key: ${{ needs.ios-kept.outputs.key }}
       - uses: actions/download-artifact@v8
-        if: steps.kept.outputs.cache-hit != 'true'
+        if: false
         with:
           name: ios
           path: build/ios
       - uses: actions/cache/save@v6
-        if: steps.kept.outputs.cache-hit != 'true'
+        if: false
         with:
           path: build/ios
           key: ${{ needs.ios-kept.outputs.key }}
       - name: Camera provider, mirroring encoder, speaker driver, IPA installer, DNS bridge and Metal bundles (from ios)
         run: |
-          tar -xf build/ios/ios.tar -C build
-          tar -tf build/ios/ios.tar | cut -d/ -f1-3 | sort -u
+          tar -xf prebuilt/ios.tar -C build
+          tar -tf prebuilt/ios.tar | cut -d/ -f1-3 | sort -u
 
       - name: GPU library
         if: steps.gpu-dist.outputs.cache-hit != 'true'

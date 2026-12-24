@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-package dev.idroid.panel;
+package dev.saios.panel;
 
 import android.view.InputDevice;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import dev.idroid.panel.GamepadPairing.Device;
+import dev.saios.panel.GamepadPairing.Device;
 
 /** Inventory transitions on the host JVM; Android IDs may be reused. */
 public final class GamepadPairingTest {

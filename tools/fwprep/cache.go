@@ -292,7 +292,7 @@ var codePatches = []codePatch{
 	// class list (0x1E181BD08) to search the icon model locally.
 	{addr: 0x1C5B15168, phone: true, sum: "b0c79a243ffeb5d6ee97e482931b92dfe3b5e0f526decef9d8d7066d70e32da5",
 		words: []uint32{0xD00DE828, 0xF9468500}},
-	{addr: layeredIconPC, phone: true, sum: "cbd3a71db7e0779fa7444a14bd29b2471c807d579adf0220b5f9013ff69ca85d",
+	{addr: layeredIconPC, phone: true, sum: "343540eccda8749d44bd843810c4f756be4299e2ab1e44fa1a74193f0e95f4e7",
 		words: layeredIconCache()},
 	// CMCapture (24B156): cameracaptured unconditionally calls FigCapturePreloadShaders on
 	// startup, whose background block invokes PrewarmThreadSafeSBPs to dlopen Apple-ISP
@@ -335,7 +335,7 @@ var codePatches = []codePatch{
 	{addr: 0x22C7A5298, phone: true, sum: "5a376905b758f6550042c329a2377c53b247fdc62698ea494096e2a706df4359",
 		words: []uint32{branch(0x22C7A5298, 0x22C7A5314)}},
 	// SpringBoard: apps fill a screen of a size no iPhone has (fullScreenApps).
-	{addr: fullScreenPC, phone: true, sum: "7dd1a1ecdefa542f95b57739ec0c4ff80484e6ac6420cb9f3661f1f22c81fe0f", words: fullScreenApps()},
+	{addr: fullScreenPC, phone: true, sum: "ee1bfbdd914f006ddc253600450d9620c3533ab7c6d4d675813da2984f959bd3", words: fullScreenApps()},
 }
 
 const fullScreenPC = 0x226A19290
@@ -410,7 +410,7 @@ func posterSnapshot() []uint32 {
 	emit(0xAA0003F3, 0xAA1803E0)                         // save context, view
 	call(0x228006900)                                    // layer
 	emit(0xAA1303E2)
-	addr(1, 0x1F54430A6) // renderInContext:
+	addr(1, 0x1F54431B6) // renderInContext:
 	call(0x228000800)    // objc_msgSend
 	call(0x184AE2860)    // UIGraphicsGetImageFromCurrentImageContext
 	call(0x22813F330)    // objc_claimAutoreleasedReturnValue
@@ -452,7 +452,7 @@ func layeredIconCache() []uint32 {
 	emit(0xEB08001F)                                   // cmp x0, x8
 	emit(0x54000001 | uint32((0x1C2059F38-pc())/4)<<5) // b.ne: use cache
 	emit(0xAA1303E0)
-	emit(adrpAdd(pc(), 1, 0x1F62AE070)) // typeIdentifier
+	emit(adrpAdd(pc(), 1, 0x1F62AE180)) // typeIdentifier
 	call(0x1C8000800)                   // objc_msgSend
 	call(0x1C81194C0)                   // objc_claimAutoreleasedReturnValue
 	emit(0xAA0003F4)                    // x20 is released by the existing tail
@@ -1091,7 +1091,7 @@ func saveRestoreFiles(dir string) error {
 // verified targets on the pad. The overlays modify private mappings only:
 // snapshots depend on the window server, app rendering on whether the process
 // itself has Metal. Those can differ on the same boot.
-const phoneCacheUUID = "2031cc2ca338374fac86d04d7e4b2b5c"
+const phoneCacheUUID = "151c628e9a733f69bd303fa1faf475d8"
 const padCacheUUID = "a9b5c49dec3a39079f126fb734da05a1"
 const cpuFile = "idroid-cpu"
 const cpuAppsFile = "idroid-cpu-apps"

@@ -16,7 +16,7 @@ import (
 // and the panel. A phone's root has no such file, and ikernel answers as it always has.
 const identityFile = "identity"
 
-const phoneModel = "iPhone14,7"
+const phoneModel = "iPhone15,2"
 
 // The built-in panels, in pixels and pixels an inch, by model (Apple's published sizes).
 var panels = map[string][3]int{

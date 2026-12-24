@@ -647,7 +647,7 @@ func buildRegistryWithIdentity(dt *dtNode, camera bool, devID *deviceIdentity) *
 	}
 	// The platform expert is named after the board and carries the device tree root's model
 	// and compatible; a tree without them is taken for the phone's.
-	model, compatible, board := []byte("iPhone14,7\x00"), []byte("D27AP\x00iPhone14,7\x00AppleARM\x00"), "D27AP"
+	model, compatible, board := []byte("iPhone15,2\x00"), []byte("D73AP\x00iPhone15,2\x00AppleARM\x00"), "D73AP"
 	if m, ok := dt.prop("model"); ok && len(m) > 1 {
 		model = m
 	}

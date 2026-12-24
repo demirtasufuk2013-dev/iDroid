@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-package dev.idroid.panel;
+package dev.saios.panel;
 
 import android.view.KeyEvent;
 import android.view.MotionEvent;

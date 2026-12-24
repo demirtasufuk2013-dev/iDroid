@@ -130,10 +130,10 @@ jobs:
             esac
             # Host Python fixtures also exercise sources that need another job above.
             case "$f" in
-              app/src/dev/idroid/panel/BluetoothInquiry.java|app/src/dev/idroid/panel/BluetoothDiscovery.java|\
-              app/src/dev/idroid/panel/CarPlay.java|app/src/dev/idroid/panel/CarPlayRoute.java|\
-              app/src/dev/idroid/panel/Gpu.java|app/src/dev/idroid/panel/NetworkLink.java|app/src/dev/idroid/panel/PanelView.java|\
-              app/src/dev/idroid/panel/WifiLink.java|fw/isa_census.py|gpu/host/*|guest/dns/idroid-dns.c|kernel/*|\
+              app/src/dev/saios/panel/BluetoothInquiry.java|app/src/dev/saios/panel/BluetoothDiscovery.java|\
+              app/src/dev/saios/panel/CarPlay.java|app/src/dev/saios/panel/CarPlayRoute.java|\
+              app/src/dev/saios/panel/Gpu.java|app/src/dev/saios/panel/NetworkLink.java|app/src/dev/saios/panel/PanelView.java|\
+              app/src/dev/saios/panel/WifiLink.java|fw/isa_census.py|gpu/host/*|guest/dns/idroid-dns.c|kernel/*|\
               tests/host/queuewaiterstest.cpp|tests/host/surfacewritestest.cpp)
                 host_py=true ;;
             esac
@@ -186,60 +186,60 @@ jobs:
         run: |
           mkdir -p build/host/java-classes
           javac --release 8 -encoding UTF-8 -Xlint:all -Xlint:-options -d build/host/java-classes \
-            app/src/dev/idroid/panel/PhoneDisplay.java tests/android/PhoneDisplayTest.java \
-            app/src/dev/idroid/panel/AudioCatchUp.java tests/android/AudioCatchUpTest.java \
-            app/src/dev/idroid/panel/RealPath.java \
-            app/src/dev/idroid/panel/SileoBootstrap.java app/src/dev/idroid/panel/SileoDownload.java \
+            app/src/dev/saios/panel/PhoneDisplay.java tests/android/PhoneDisplayTest.java \
+            app/src/dev/saios/panel/AudioCatchUp.java tests/android/AudioCatchUpTest.java \
+            app/src/dev/saios/panel/RealPath.java \
+            app/src/dev/saios/panel/SileoBootstrap.java app/src/dev/saios/panel/SileoDownload.java \
             tests/host/SileoBootstrapTest.java \
-            app/src/dev/idroid/panel/PosterCache.java tests/android/PosterCacheTest.java \
-            app/src/dev/idroid/panel/IconCache.java tests/android/IconCacheTest.java \
-            app/src/dev/idroid/panel/MacDesktop.java tests/android/MacDesktopTest.java \
-            app/src/dev/idroid/panel/ScrollPacing.java tests/android/ScrollPacingTest.java \
-            app/src/dev/idroid/panel/MacKeyMap.java tests/android/MacKeyMapTest.java \
+            app/src/dev/saios/panel/PosterCache.java tests/android/PosterCacheTest.java \
+            app/src/dev/saios/panel/IconCache.java tests/android/IconCacheTest.java \
+            app/src/dev/saios/panel/MacDesktop.java tests/android/MacDesktopTest.java \
+            app/src/dev/saios/panel/ScrollPacing.java tests/android/ScrollPacingTest.java \
+            app/src/dev/saios/panel/MacKeyMap.java tests/android/MacKeyMapTest.java \
             tests/host/MacKeyMapCharTest.java \
-            app/src/dev/idroid/panel/ExternalTrackpad.java tests/android/ExternalTrackpadTest.java \
-            app/src/dev/idroid/panel/AvcProtocol.java tests/android/AvcProtocolTest.java \
-            app/src/dev/idroid/panel/BluetoothDiscovery.java tests/android/BluetoothDiscoveryTest.java \
-            app/src/dev/idroid/panel/BluetoothAttributes.java tests/android/BluetoothAttributesTest.java \
-            app/src/dev/idroid/panel/BluetoothSbc.java app/src/dev/idroid/panel/BluetoothSink.java \
-            app/src/dev/idroid/panel/BluetoothRfcomm.java app/src/dev/idroid/panel/BluetoothRfcommClient.java \
+            app/src/dev/saios/panel/ExternalTrackpad.java tests/android/ExternalTrackpadTest.java \
+            app/src/dev/saios/panel/AvcProtocol.java tests/android/AvcProtocolTest.java \
+            app/src/dev/saios/panel/BluetoothDiscovery.java tests/android/BluetoothDiscoveryTest.java \
+            app/src/dev/saios/panel/BluetoothAttributes.java tests/android/BluetoothAttributesTest.java \
+            app/src/dev/saios/panel/BluetoothSbc.java app/src/dev/saios/panel/BluetoothSink.java \
+            app/src/dev/saios/panel/BluetoothRfcomm.java app/src/dev/saios/panel/BluetoothRfcommClient.java \
             tests/android/BluetoothSinkTest.java \
-            app/src/dev/idroid/panel/CarPlayRoute.java app/src/dev/idroid/panel/BluetoothHandoff.java tests/android/BluetoothHandoffTest.java \
-            app/src/dev/idroid/panel/TorchLinkState.java tests/host/TorchLinkTest.java \
-            app/src/dev/idroid/panel/FirmwareChunkLog.java tests/host/FirmwareChunkLogTest.java \
-            app/src/dev/idroid/panel/FirmwareConnections.java tests/host/FirmwareConnectionsTest.java \
-            app/src/dev/idroid/panel/IpaPayload.java app/src/dev/idroid/panel/IpaSpace.java \
+            app/src/dev/saios/panel/CarPlayRoute.java app/src/dev/saios/panel/BluetoothHandoff.java tests/android/BluetoothHandoffTest.java \
+            app/src/dev/saios/panel/TorchLinkState.java tests/host/TorchLinkTest.java \
+            app/src/dev/saios/panel/FirmwareChunkLog.java tests/host/FirmwareChunkLogTest.java \
+            app/src/dev/saios/panel/FirmwareConnections.java tests/host/FirmwareConnectionsTest.java \
+            app/src/dev/saios/panel/IpaPayload.java app/src/dev/saios/panel/IpaSpace.java \
             tests/host/IpaSpaceTest.java tests/host/IpaPayloadTest.java \
-            app/src/dev/idroid/panel/InstallJobs.java tests/host/InstallJobsTest.java \
-            app/src/dev/idroid/panel/MotionAxes.java tests/host/MotionAxesTest.java \
-            app/src/dev/idroid/panel/BundleAssets.java tests/host/BundleAssetsTest.java \
-            app/src/dev/idroid/panel/FirmwareRange.java tests/host/FirmwareRangeTest.java \
-            app/src/dev/idroid/panel/PanelOutbox.java tests/host/PanelOutboxTest.java \
-            app/src/dev/idroid/panel/PanelOutput.java tests/host/PanelOutputTest.java \
-            app/src/dev/idroid/panel/VolumeKeys.java tests/android/VolumeKeysTest.java \
-            app/src/dev/idroid/panel/RimTouch.java tests/android/RimTouchTest.java \
-            app/src/dev/idroid/panel/OrientationLockSyncState.java tests/host/OrientationLockSyncTest.java \
-            app/src/dev/idroid/panel/IosFileTree.java tests/host/IosFileTreeTest.java \
-            app/src/dev/idroid/panel/SendToAndroidState.java tests/host/SendToAndroidStateTest.java \
-            app/src/dev/idroid/panel/FirmwareStaging.java tests/host/FirmwareStagingTest.java \
-            app/src/dev/idroid/panel/AppCrashes.java tests/android/AppCrashesTest.java \
-            app/src/dev/idroid/panel/GpuCacheKey.java tests/android/GpuCacheKeyTest.java \
-            app/src/dev/idroid/panel/LocalSocketInput.java tests/android/LocalSocketInputTest.java \
-            app/src/dev/idroid/panel/BootWait.java tests/android/BootWaitTest.java \
-            app/src/dev/idroid/panel/BootStats.java tests/android/BootStatsTest.java \
-            app/src/dev/idroid/panel/CameraSelection.java tests/android/CameraSelectionTest.java \
-            app/src/dev/idroid/panel/CameraYuv.java tests/android/CameraYuvTest.java \
-            app/src/dev/idroid/panel/ExitSummary.java tests/android/ExitSummaryTest.java \
-            app/src/dev/idroid/panel/HapticDetector.java tests/android/HapticDetectorTest.java \
-            app/src/dev/idroid/panel/RichTapWorker.java tests/android/RichTapWorkerTest.java \
-            app/src/dev/idroid/panel/NetworkReport.java tests/android/NetworkReportTest.java \
-            app/src/dev/idroid/panel/UpdateSite.java app/src/dev/idroid/panel/UpdateFeed.java \
+            app/src/dev/saios/panel/InstallJobs.java tests/host/InstallJobsTest.java \
+            app/src/dev/saios/panel/MotionAxes.java tests/host/MotionAxesTest.java \
+            app/src/dev/saios/panel/BundleAssets.java tests/host/BundleAssetsTest.java \
+            app/src/dev/saios/panel/FirmwareRange.java tests/host/FirmwareRangeTest.java \
+            app/src/dev/saios/panel/PanelOutbox.java tests/host/PanelOutboxTest.java \
+            app/src/dev/saios/panel/PanelOutput.java tests/host/PanelOutputTest.java \
+            app/src/dev/saios/panel/VolumeKeys.java tests/android/VolumeKeysTest.java \
+            app/src/dev/saios/panel/RimTouch.java tests/android/RimTouchTest.java \
+            app/src/dev/saios/panel/OrientationLockSyncState.java tests/host/OrientationLockSyncTest.java \
+            app/src/dev/saios/panel/IosFileTree.java tests/host/IosFileTreeTest.java \
+            app/src/dev/saios/panel/SendToAndroidState.java tests/host/SendToAndroidStateTest.java \
+            app/src/dev/saios/panel/FirmwareStaging.java tests/host/FirmwareStagingTest.java \
+            app/src/dev/saios/panel/AppCrashes.java tests/android/AppCrashesTest.java \
+            app/src/dev/saios/panel/GpuCacheKey.java tests/android/GpuCacheKeyTest.java \
+            app/src/dev/saios/panel/LocalSocketInput.java tests/android/LocalSocketInputTest.java \
+            app/src/dev/saios/panel/BootWait.java tests/android/BootWaitTest.java \
+            app/src/dev/saios/panel/BootStats.java tests/android/BootStatsTest.java \
+            app/src/dev/saios/panel/CameraSelection.java tests/android/CameraSelectionTest.java \
+            app/src/dev/saios/panel/CameraYuv.java tests/android/CameraYuvTest.java \
+            app/src/dev/saios/panel/ExitSummary.java tests/android/ExitSummaryTest.java \
+            app/src/dev/saios/panel/HapticDetector.java tests/android/HapticDetectorTest.java \
+            app/src/dev/saios/panel/RichTapWorker.java tests/android/RichTapWorkerTest.java \
+            app/src/dev/saios/panel/NetworkReport.java tests/android/NetworkReportTest.java \
+            app/src/dev/saios/panel/UpdateSite.java app/src/dev/saios/panel/UpdateFeed.java \
             tests/android/UpdateSiteTest.java tests/android/UpdateFeedTest.java \
-            app/src/dev/idroid/panel/ThermalSnapshot.java tests/android/ThermalSnapshotTest.java \
-            app/src/dev/idroid/panel/NetworkSummary.java tests/host/NetworkSummaryTest.java \
-            app/src/dev/idroid/panel/PhantomGuide.java tests/android/PhantomGuideTest.java \
-            app/src/dev/idroid/panel/LockScreen.java tests/android/LockScreenTest.java \
-            app/src/dev/idroid/panel/CellularMapping.java tests/android/CellularMappingTest.java
+            app/src/dev/saios/panel/ThermalSnapshot.java tests/android/ThermalSnapshotTest.java \
+            app/src/dev/saios/panel/NetworkSummary.java tests/host/NetworkSummaryTest.java \
+            app/src/dev/saios/panel/PhantomGuide.java tests/android/PhantomGuideTest.java \
+            app/src/dev/saios/panel/LockScreen.java tests/android/LockScreenTest.java \
+            app/src/dev/saios/panel/CellularMapping.java tests/android/CellularMappingTest.java
           for cls in SileoBootstrapTest PhoneDisplayTest AudioCatchUpTest PosterCacheTest IconCacheTest MacDesktopTest ScrollPacingTest MacKeyMapTest \
                      ExternalTrackpadTest AvcProtocolTest BluetoothDiscoveryTest BluetoothAttributesTest \
                      BluetoothSinkTest BluetoothHandoffTest TorchLinkTest FirmwareChunkLogTest \
@@ -250,7 +250,7 @@ jobs:
                      CameraSelectionTest \
                      BootStatsTest GpuCacheKeyTest LocalSocketInputTest BootWaitTest CameraYuvTest ExitSummaryTest HapticDetectorTest RichTapWorkerTest NetworkReportTest \
                      UpdateSiteTest UpdateFeedTest NetworkSummaryTest ThermalSnapshotTest MacKeyMapCharTest PhantomGuideTest LockScreenTest CellularMappingTest; do
-            java -cp build/host/java-classes "dev.idroid.panel.$cls"
+            java -cp build/host/java-classes "dev.saios.panel.$cls"
           done
           ANDROID_JAR="$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -1)"
           mkdir -p build/host/hidden-classes
@@ -259,11 +259,11 @@ jobs:
           PRIV_CP="$ANDROID_JAR:build/host/hidden-classes:build/host/java-classes"
           for rj in app/libs/runtime/*.jar; do PRIV_CP="$PRIV_CP:$rj"; done
           javac --release 8 -encoding UTF-8 -Xlint:-options -cp "$PRIV_CP" -d build/host/java-classes \
-            app/src/dev/idroid/panel/PrivilegeBinderProvider.java \
-            app/src/dev/idroid/panel/PrivilegeRootServer.java \
-            app/src/dev/idroid/panel/HostPrivilege.java \
+            app/src/dev/saios/panel/PrivilegeBinderProvider.java \
+            app/src/dev/saios/panel/PrivilegeRootServer.java \
+            app/src/dev/saios/panel/HostPrivilege.java \
             tests/android/HostPrivilegeTest.java
-          java -cp "$PRIV_CP" dev.idroid.panel.HostPrivilegeTest
+          java -cp "$PRIV_CP" dev.saios.panel.HostPrivilegeTest
 
   build-ikernel:
     needs: plan

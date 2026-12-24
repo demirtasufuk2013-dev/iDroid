@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/idroid/panel"
+PANEL = Path(__file__).resolve().parents[2] / "app/src/dev/saios/panel"
 
 STUBS = {
     "android.Manifest": 'public static class permission { public static final String BLUETOOTH_PRIVILEGED = ""; }',
@@ -90,32 +90,32 @@ STUBS = {
             return shortWrite ? size-1 : size;
         }
     """,
-    "dev.idroid.panel.Kernel": "static boolean carPlayBluetooth() { return true; }",
-    "dev.idroid.panel.BluetoothLink": """
+    "dev.saios.panel.Kernel": "static boolean carPlayBluetooth() { return true; }",
+    "dev.saios.panel.BluetoothLink": """
         static android.bluetooth.BluetoothAdapter adapter(android.content.Context c) {
             return new android.bluetooth.BluetoothAdapter();
         }
     """,
-    "dev.idroid.panel.BluetoothOutput": """
+    "dev.saios.panel.BluetoothOutput": """
         static android.bluetooth.BluetoothDevice active(android.content.Context c, android.bluetooth.BluetoothAdapter a) {
             return new android.bluetooth.BluetoothDevice();
         }
     """,
-    "dev.idroid.panel.BluetoothCarPlay": """
+    "dev.saios.panel.BluetoothCarPlay": """
         static class Candidate {
             byte[] record = new byte[14];
             boolean sent;
             void reported() { sent=true; }
         }
     """,
-    "dev.idroid.panel.BluetoothPairing": """
+    "dev.saios.panel.BluetoothPairing": """
         BluetoothDiscovery.AudioPeers<android.bluetooth.BluetoothDevice> audio = new BluetoothDiscovery.AudioPeers<>();
         BluetoothCarPlay.Candidate candidate;
         BluetoothCarPlay.Candidate carCandidate() { return android.os.SystemClock.now >= 3100 ? candidate : null; }
     """,
 }
 
-DRIVER = """package dev.idroid.panel;
+DRIVER = """package dev.saios.panel;
 import android.bluetooth.*;
 import android.content.Context;
 import android.os.SystemClock;
@@ -169,4 +169,4 @@ class BluetoothInquiryTest(unittest.TestCase):
             sources = [PANEL / "BluetoothDiscovery.java", PANEL / "BluetoothInquiry.java"]
             subprocess.run(["javac", "--release", "8", "-Xlint:-options", "-d", tmp,
                             *folder.glob("*.java"), *sources], check=True)
-            subprocess.run(["java", "-cp", tmp, "dev.idroid.panel.InquiryReplay"], check=True, timeout=15)
+            subprocess.run(["java", "-cp", tmp, "dev.saios.panel.InquiryReplay"], check=True, timeout=15)

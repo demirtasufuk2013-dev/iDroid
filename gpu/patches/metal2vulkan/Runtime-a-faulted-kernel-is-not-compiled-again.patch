@@ -1,0 +1,59 @@
+From 976ed27bdaa96fe76647c1c8ddfa1fb6386e7b99 Mon Sep 17 00:00:00 2001
+From: a <a@b>
+Date: Thu, 24 Dec 2026 20:49:25 +0000
+Subject: [PATCH] Runtime: a kernel the driver faulted on is not compiled again
+
+A faulting compute pipeline create is retried at every dispatch that asks for it.
+Remember the kernel's specialized module and answer it as failed at once.
+
+Upstream-Status: Inappropriate [SaiOS]
+---
+ crates/metal2vulkan-runtime/src/pipeline.rs | 31 +++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/crates/metal2vulkan-runtime/src/pipeline.rs b/crates/metal2vulkan-runtime/src/pipeline.rs
+index 9093c5fda..5133c8d7c 100644
+--- a/crates/metal2vulkan-runtime/src/pipeline.rs
++++ b/crates/metal2vulkan-runtime/src/pipeline.rs
+@@ -3464,7 +3464,38 @@ impl Kernel {
+ 
+     /// The `VkPipeline` of `variant`, its words twin's where `words`.
+     fn make(&self, core: &Core, variant: &Variant, words: bool) -> Result<vk::Pipeline, Error> {
++        // A driver that faults on a kernel faults on it again, at every dispatch that asks:
++        // answer a kernel that failed that way without entering the driver.
++        static FAULTED: std::sync::Mutex<std::collections::BTreeSet<u64>> =
++            std::sync::Mutex::new(std::collections::BTreeSet::new());
+         let (ids, data) = self.specialization(variant, words);
++        let key = {
++            use std::hash::{Hash, Hasher};
++            let mut hasher = std::collections::hash_map::DefaultHasher::new();
++            self.code.words().hash(&mut hasher);
++            ids.hash(&mut hasher);
++            data.hash(&mut hasher);
++            hasher.finish()
++        };
++        if FAULTED.lock().unwrap_or_else(|e| e.into_inner()).contains(&key) {
++            return Err(Error::Vulkan {
++                call: "vkCreateComputePipelines",
++                result: vk::Result::ERROR_UNKNOWN,
++            });
++        }
++        let made = self.make_in_driver(core, &ids, &data);
++        if let Err(Error::Vulkan { result: vk::Result::ERROR_UNKNOWN, .. }) = &made {
++            FAULTED.lock().unwrap_or_else(|e| e.into_inner()).insert(key);
++        }
++        made
++    }
++
++    fn make_in_driver(
++        &self,
++        core: &Core,
++        ids: &[u32],
++        data: &[u8],
++    ) -> Result<vk::Pipeline, Error> {
+         let stage = self.create(&ids, &data);
+         let words = stage.specialize(self.code.words())?;
+         // The translator pins a size only for a stage the device lists in
+-- 
+2.43.0
+
